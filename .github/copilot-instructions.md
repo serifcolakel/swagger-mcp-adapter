@@ -57,9 +57,10 @@ swagger-mcp-adapter/
 #### `/src/commands` - MCP Commands
 
 - Implements MCP protocol commands as tools for LLMs
-- `loadSpec.ts`: Loads and caches a new Swagger/OpenAPI specification by URL
-- `listServices.ts`: Returns available API endpoints for a specific loaded spec
-- `callService.ts`: Executes API calls with provided parameters for a specific spec
+- `listServices.ts`: Returns available API endpoints with clean markdown formatting
+- `getServiceInformation.ts`: Provides detailed information about a specific service including parameters, schemas, and examples
+- `getAllServiceInformation.ts`: Provides comprehensive information about all services from a specification
+- `getCacheInformation.ts`: Monitors cache status, expiration times, and performance metrics
 
 #### `/src/http` - HTTP Client & Validation
 
@@ -246,29 +247,29 @@ try {
 
 ## Technology Stack
 
-- **Core:** TypeScript, Node.js (ESM)
-- **MCP SDK:** `@modelcontextprotocol/sdk`
-- **OpenAPI/Swagger:** `swagger-parser`, `openapi-typescript`
-- **Validation:** `zod`
-- **HTTP Client:** `axios` or native `fetch`
-- **Testing:** `vitest`
-- **Logging:** `pino`
-- **Build:** `tsup` (faster, modern bundler)
+- **Core:** TypeScript 5.6+, Node.js (ESM)
+- **MCP SDK:** @modelcontextprotocol/sdk 1.17.4
+- **OpenAPI/Swagger:** swagger-parser 10.0.4, openapi-typescript 7.0+
+- **Validation:** zod 3.23+
+- **HTTP Client:** axios 1.7+
+- **Testing:** vitest 2.0+
+- **Logging:** pino 9.0+
+- **Build:** tsup 8.5+, Biome 2.2.2
+- **Dev Tools:** tsx 4.19+
+- **Production:** Optimized ESM builds with external dependency handling
 
 ## Development Plan
 
-1. Set up project with npm, TypeScript, Biome, and Vitest
-2. Create minimal MCP server with a "hello world" tool
-3. Implement memory state and caching system for specs
-4. Implement Swagger loader to read YAML/JSON specifications from URLs or files
-5. Build parser to extract endpoints and parameters with caching
-6. Add `loadSpec` command to dynamically load new Swagger specs
-7. Add `listServices` command to return available endpoints for loaded specs
-8. Implement `callService` command for API execution with spec context
-9. Integrate Zod validation for parameters and responses
-10. Add logging and comprehensive error handling
-11. Write tests using mock OpenAPI specifications
-12. Prepare for npm publication with alpha release
+1. ✅ **Project Setup** - Initialize Node.js + TypeScript project with proper tooling
+2. ✅ **Memory State & Caching System** - Implement in-memory cache for loaded Swagger specs
+3. ✅ **Swagger/OpenAPI Parser** - Implement loader for JSON/YAML specifications from URLs or files
+4. ✅ **MCP Server Implementation** - Set up MCP server with SDK and multiple tools
+5. ✅ **Request/Response Handling** - Create generic HTTP client with error handling
+6. ✅ **Best Practices Implementation** - Add comprehensive error handling and structured logging
+7. ✅ **Testing Strategy** - Write unit tests for all core functionality
+8. ✅ **Production Build** - Configure tsup for optimized production builds
+9. ✅ **Claude Desktop Integration** - Enable seamless integration with Claude Desktop
+10. 🔄 **Release Preparation** - Configure package.json for ESM and exports
 
 This plan allows for incremental development with clear milestones. Each step builds upon the previous, ensuring a solid foundation for the MCP server with proper memory state management.
 
@@ -290,21 +291,27 @@ This plan allows for incremental development with clear milestones. Each step bu
 
 ### Flow Sequence
 
-1. **Load Spec Command**
+1. **List Services Command**
 
    ```
-   User/LLM → loadSpec(url) → Cache spec with unique ID → Return spec ID
+   User/LLM → list_services(swaggerUrl) → Load/Cache spec → Return formatted service list
    ```
 
-2. **List Services Command**
+2. **Get Service Information Command**
 
    ```
-   User/LLM → listServices(specId) → Retrieve from cache → Return endpoints
+   User/LLM → get_service_information(swaggerUrl, serviceId) → Retrieve from cache → Return detailed service info
    ```
 
-3. **Call Service Command**
+3. **Get All Service Information Command**
+
    ```
-   User/LLM → callService(specId, serviceId, params) → Retrieve from cache → Execute API call
+   User/LLM → get_all_service_information(swaggerUrl) → Retrieve from cache → Return comprehensive service details
+   ```
+
+4. **Get Cache Information Command**
+   ```
+   User/LLM → get_cache_information() → Analyze cache state → Return performance metrics
    ```
 
 ### Memory State Structure
@@ -322,7 +329,10 @@ interface SpecCache {
 
 ### Benefits
 
-- **Performance**: Avoid reloading/parsing the same spec multiple times
-- **Flexibility**: Support multiple specs simultaneously
-- **Scalability**: Handle concurrent requests efficiently
-- **Reliability**: Cache invalidation prevents stale data issues
+- **Performance**: Intelligent caching avoids reloading/parsing the same spec multiple times
+- **Flexibility**: Support multiple specs simultaneously with URL-based identification
+- **User Experience**: Clean markdown formatting and comprehensive service information
+- **Monitoring**: Built-in cache monitoring and performance metrics
+- **Reliability**: TTL-based cache invalidation prevents stale data issues
+- **Production Ready**: Optimized builds with proper external dependency handling
+- **Claude Desktop Integration**: Seamless integration with Claude Desktop for production use

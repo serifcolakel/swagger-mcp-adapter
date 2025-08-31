@@ -44,11 +44,15 @@ A TypeScript-based MCP (Model Context Protocol) server that integrates with Swag
 
 ## Features
 
-- Load and parse OpenAPI/Swagger specifications
-- Expose API endpoints as MCP tools
-- Structured request/response validation
-- Comprehensive error handling and logging
-- TypeScript-first development
+- **Load and parse OpenAPI/Swagger specifications** from URLs or local files
+- **Expose API endpoints as MCP tools** for seamless LLM integration
+- **Structured request/response validation** with Zod schemas
+- **Comprehensive error handling and logging** with Pino
+- **Intelligent caching system** with TTL-based expiration
+- **Clean markdown formatting** for better readability
+- **TypeScript-first development** with full type safety
+- **Production-ready builds** with optimized bundling
+- **Claude Desktop integration** for easy deployment
 
 ## Development
 
@@ -93,10 +97,45 @@ npm run test:watch
 
 ## Available MCP Tools
 
-- `list_services`: List all available API services
-- `get_service_information`: Retrieve information about a specific API service
-- `get_all_service_information`: Retrieve information about all API services
-- `get_cache_information`: Retrieve information about the cache status
+- `list_services`: List all available API services with clean markdown formatting
+- `get_service_information`: Retrieve detailed information about a specific API service including parameters, request/response schemas, and example usage
+- `get_all_service_information`: Retrieve comprehensive information about all API services from a Swagger/OpenAPI specification
+- `get_cache_information`: Monitor cache status including cached specifications, expiration times, and performance metrics
+
+## Claude Desktop Integration
+
+The Swagger MCP Adapter can be easily integrated with Claude Desktop for seamless API exploration:
+
+1. **Build the project:**
+
+   ```bash
+   npm run build
+   ```
+
+2. **Update Claude Desktop configuration** (`~/Library/Application Support/Claude/claude_desktop_config.json`):
+
+   ```json
+   {
+     "mcpServers": {
+       "Swagger MCP Adapter": {
+         "command": "node",
+         "args": ["/path/to/your/swagger-mcp-adapter/dist/index.js"]
+       }
+     }
+   }
+   ```
+
+3. **Restart Claude Desktop** to load the new MCP server
+
+4. **Start using the tools:**
+
+   ```
+   Hey Claude, can you list the services from this Swagger spec: https://petstore.swagger.io/v2/swagger.json
+   ```
+
+   ```
+   Hey Claude, tell me about the cache status of my Swagger MCP Adapter
+   ```
 
 ## Configuration
 
@@ -106,6 +145,16 @@ npm run test:watch
 | `BASE_URL`     | Base URL for API calls       | From OpenAPI spec |
 | `TIMEOUT`      | Request timeout in ms        | `30000`           |
 | `LOG_LEVEL`    | Logging level                | `info`            |
+| `CACHE_TTL`    | Cache time-to-live in ms     | `300000` (5 min)  |
+
+### Cache Configuration
+
+The MCP server includes an intelligent caching system:
+
+- **Automatic cache invalidation** based on TTL
+- **Memory-efficient storage** of parsed specifications
+- **Concurrent access handling** for multiple requests
+- **Cache monitoring tools** for performance insights
 
 ---
 
@@ -333,3 +382,9 @@ try {
 - **Logging:** pino 9.0+
 - **Build:** tsup 8.2+, Biome 2.2.2
 - **Dev Tools:** tsx 4.19+
+
+my swagger url: https://petstore.swagger.io/v2/swagger.json can u get my list of service?
+
+can u create all service for my react project with zod schema validation for axios instance?
+
+can u create get_pet_findByTags service for my react project with zod schema validation for axios instance?
