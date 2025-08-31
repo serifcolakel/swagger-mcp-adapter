@@ -137,6 +137,14 @@ The Swagger MCP Adapter can be easily integrated with Claude Desktop for seamles
    Hey Claude, tell me about the cache status of my Swagger MCP Adapter
    ```
 
+   ```
+   Hey Claude, can you create all services for my React project with zod schema validation for the axios instance from this Swagger spec: https://petstore.swagger.io/v2/swagger.json
+   ```
+
+   ```
+   Hey Claude, can you create the get_pet_findByTags service for my React project with zod schema validation for the axios instance from this Swagger spec: https://petstore.swagger.io/v2/swagger.json
+   ```
+
 ## Configuration
 
 | Variable       | Description                  | Default           |
