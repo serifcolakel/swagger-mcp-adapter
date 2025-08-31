@@ -390,9 +390,3 @@ try {
 - **Logging:** pino 9.0+
 - **Build:** tsup 8.2+, Biome 2.2.2
 - **Dev Tools:** tsx 4.19+
-
-my swagger url: https://petstore.swagger.io/v2/swagger.json can u get my list of service?
-
-can u create all service for my react project with zod schema validation for axios instance?
-
-can u create get_pet_findByTags service for my react project with zod schema validation for axios instance?
