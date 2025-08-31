@@ -1,0 +1,52 @@
+{
+  "name": "swagger-mcp-adapter",
+  "version": "0.1.0",
+  "description": "TypeScript-based MCP server that integrates with Swagger/OpenAPI specifications to expose API endpoints as tools for LLMs",
+  "type": "module",
+  "main": "dist/index.js",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsx watch src/index.ts",
+    "dev:verbose": "tsx watch --clear-screen=false src/index.ts",
+    "inspect": "npx @modelcontextprotocol/inspector tsx src/index.ts",
+    "config": "tsx config-helper.js",
+    "test": "vitest",
+    "test:watch": "vitest --watch",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "type-check": "tsc --noEmit",
+    "prepare": "husky"
+  },
+  "keywords": [
+    "mcp",
+    "swagger",
+    "openapi",
+    "llm",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.4",
+    "axios": "^1.7.0",
+    "dotenv": "^17.2.1",
+    "pino": "^9.0.0",
+    "swagger-parser": "^10.0.3",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.2.2",
+    "@types/node": "^22.0.0",
+    "@types/yaml": "^1.9.6",
+    "husky": "^9.1.7",
+    "openapi-typescript": "^7.0.0",
+    "pino-pretty": "^11.0.0",
+    "tsup": "^8.2.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.0.0"
+  }
+}
