@@ -7,6 +7,14 @@
   "exports": {
     ".": "./dist/index.js"
   },
+  "bin": {
+    "swagger-mcp-adapter": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsup",
     "dev": "tsx watch src/index.ts",
@@ -18,23 +26,52 @@
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "type-check": "tsc --noEmit",
-    "prepare": "husky"
+    "prepare": "husky",
+    "release": "npm version patch && npm publish"
   },
   "keywords": [
     "mcp",
     "swagger",
     "openapi",
     "llm",
-    "typescript"
+    "typescript",
+    "claude",
+    "api",
+    "rest",
+    "model-context-protocol",
+    "ai",
+    "chatgpt",
+    "anthropic"
   ],
-  "author": "",
+  "author": "Serif Colakel <serifcolakel0@gmail.com>",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/serifcolakel/swagger-mcp-adapter.git"
+  },
+  "homepage": "https://github.com/serifcolakel/swagger-mcp-adapter#readme",
+  "bugs": {
+    "url": "https://github.com/serifcolakel/swagger-mcp-adapter/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.17.4",
     "axios": "^1.7.0",
     "dotenv": "^17.2.1",
     "pino": "^9.0.0",
     "swagger-parser": "^10.0.3",
+    "yaml": "^2.5.0",
     "zod": "^3.23.0"
   },
   "devDependencies": {
@@ -48,5 +85,13 @@
     "tsx": "^4.19.0",
     "typescript": "^5.6.0",
     "vitest": "^2.0.0"
+  },
+  "peerDependencies": {
+    "@modelcontextprotocol/sdk": ">=1.17.0"
+  },
+  "peerDependenciesMeta": {
+    "@modelcontextprotocol/sdk": {
+      "optional": false
+    }
   }
 }

@@ -96,7 +96,9 @@ export async function startServer() {
       switch (name) {
         case "list_services":
           if (!args || typeof args !== "object") {
-            throw new Error("Invalid arguments for list_services");
+            throw new Error(
+              "Invalid arguments for list_services. Please provide a valid swaggerUrl."
+            );
           }
           const listArgs = args as {
             swaggerUrl: string;
@@ -104,7 +106,9 @@ export async function startServer() {
           return await listServices(listArgs.swaggerUrl);
         case "get_service_information":
           if (!args || typeof args !== "object") {
-            throw new Error("Invalid arguments for get_service_information");
+            throw new Error(
+              "Invalid arguments for get_service_information. Please provide swaggerUrl and serviceId."
+            );
           }
           const serviceArgs = args as {
             swaggerUrl: string;
@@ -117,7 +121,7 @@ export async function startServer() {
         case "get_all_service_information":
           if (!args || typeof args !== "object") {
             throw new Error(
-              "Invalid arguments for get_all_service_information"
+              "Invalid arguments for get_all_service_information. Please provide a valid swaggerUrl."
             );
           }
           const allServicesArgs = args as {
