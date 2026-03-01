@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 180 14% 96%;
+    --foreground: 185 35% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 185 35% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 185 35% 10%;
+    --primary: 184 100% 50%;
+    --primary-foreground: 185 50% 8%;
+    --secondary: 185 20% 90%;
+    --secondary-foreground: 185 35% 15%;
+    --muted: 185 15% 92%;
+    --muted-foreground: 185 15% 40%;
+    --accent: 185 20% 92%;
+    --accent-foreground: 185 35% 15%;
+    --destructive: 0 72% 63%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 185 15% 85%;
+    --input: 185 15% 85%;
+    --ring: 184 100% 50%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 186 37% 10%;
+    --foreground: 180 30% 92%;
+    --card: 184 38% 13%;
+    --card-foreground: 180 30% 92%;
+    --popover: 184 38% 13%;
+    --popover-foreground: 180 30% 92%;
+    --primary: 184 100% 50%;
+    --primary-foreground: 185 50% 5%;
+    --secondary: 184 30% 18%;
+    --secondary-foreground: 180 30% 85%;
+    --muted: 184 25% 16%;
+    --muted-foreground: 180 15% 55%;
+    --accent: 184 25% 18%;
+    --accent-foreground: 180 30% 90%;
+    --destructive: 0 72% 63%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 184 25% 22%;
+    --input: 184 25% 20%;
+    --ring: 184 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar for dark theme */
+.dark ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: hsl(184 25% 12%);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: hsl(184 25% 25%);
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: hsl(184 25% 35%);
+}
+
+/* Neon glow animation for primary elements */
+@keyframes neon-pulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(0, 234, 255, 0.2), 0 0 20px rgba(0, 234, 255, 0.05);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(0, 234, 255, 0.35), 0 0 30px rgba(0, 234, 255, 0.1);
+  }
+}
+
+.neon-pulse {
+  animation: neon-pulse 3s ease-in-out infinite;
+}
+
+/* Markdown preview styles */
+.markdown-preview h1 { @apply text-2xl font-bold mb-4 text-foreground; }
+.markdown-preview h2 { @apply text-xl font-semibold mb-3 mt-6 text-foreground; }
+.markdown-preview h3 { @apply text-lg font-semibold mb-2 mt-4 text-foreground; }
+.markdown-preview p { @apply mb-3 leading-relaxed text-muted-foreground; }
+.markdown-preview ul { @apply list-disc pl-6 mb-3; }
+.markdown-preview ol { @apply list-decimal pl-6 mb-3; }
+.markdown-preview li { @apply mb-1 text-muted-foreground; }
+.markdown-preview code { @apply font-mono text-sm bg-muted px-1.5 py-0.5 rounded text-primary; }
+.markdown-preview pre { @apply bg-muted p-4 rounded-lg mb-4 overflow-x-auto; }
+.markdown-preview pre code { @apply bg-transparent p-0; }
+.markdown-preview table { @apply w-full border-collapse mb-4; }
+.markdown-preview th { @apply border border-border px-3 py-2 text-left font-semibold bg-muted text-foreground; }
+.markdown-preview td { @apply border border-border px-3 py-2 text-muted-foreground; }
+.markdown-preview blockquote { @apply border-l-4 border-primary pl-4 italic my-4 text-muted-foreground; }
+.markdown-preview hr { @apply border-border my-6; }
+.markdown-preview strong { @apply font-semibold text-foreground; }
+.markdown-preview a { @apply text-primary underline; }
+
+/* File dropzone styles */
+.dropzone-active {
+  @apply border-primary bg-primary-dim;
+  box-shadow: 0 0 20px rgba(0, 234, 255, 0.15) inset;
+}
