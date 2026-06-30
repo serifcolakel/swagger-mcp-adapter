@@ -145,6 +145,25 @@ The Swagger MCP Adapter can be easily integrated with Claude Desktop for seamles
    Hey Claude, can you create the get_pet_findByTags service for my React project with zod schema validation for the axios instance from this Swagger spec: https://petstore.swagger.io/v2/swagger.json
    ```
 
+### Hosted OpenAPI Example
+
+Use Xquik's hosted OpenAPI document to inspect authenticated API services
+without keeping a local spec file:
+
+```
+Hey Claude, list the services from this Swagger spec: https://xquik.com/openapi.json
+```
+
+Then request details for a specific service ID from the same spec:
+
+```
+Hey Claude, tell me about the post_api_v1_x_tweets service from this Swagger spec: https://xquik.com/openapi.json
+```
+
+Xquik uses the `x-api-key` header when clients call protected REST operations.
+This adapter can still inspect the public OpenAPI document and generate
+service details for implementation.
+
 ## Configuration
 
 | Variable       | Description                  | Default           |
